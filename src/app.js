@@ -3,7 +3,7 @@ import dotenv from "dotenv";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
-
+import { logRequests } from "./middleware/logger.js";
 import healthRoute from "./routes/health.js";
 import authRoute from "./routes/auth.js";
 import aiRoute from "./routes/ai.js";
@@ -16,7 +16,7 @@ app.use(express.json());
 app.use(cors({ origin: true, credentials: true }));
 app.use(helmet());
 app.use(morgan("dev"));
-
+app.use(logRequests);
 // Routes
 app.use("/api/health", healthRoute);
 app.use("/api", authRoute);
